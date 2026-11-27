@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Digital y Préstamo de Equipos - HTML Plano</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #recurso { margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 360px; }
+    #body_listaPrestamos { margin: 10px 0; }
+    #resumen { margin-top: 15px; border: 1px solid #aaa; padding: 10px; background: #f9f9f9; width: 400px; }
+    label { display: block; margin: 6px 0 2px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 4px; box-sizing: border-box; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+    button { margin: 4px 2px; padding: 6px 14px; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Biblioteca Digital y Préstamo de Equipos (HTML Plano)</h2>
+    <button id="body_btNuevoPrestamo">Nuevo Préstamo</button>
+    <hr>
+
+    <div id="body_listaPrestamos">
+      <!-- Los préstamos procesados aparecen aquí -->
+    </div>
+
+    <div id="resumen">
+      <strong>Resumen de la Biblioteca</strong><br>
+      Total recaudado: <span id="body_lblTotalRecaudado">$0.00</span><br>
+      Cantidad de préstamos con retraso: <span id="body_lblCantRetrasos">0</span><br>
+      Porcentaje de préstamos de Tablets: <span id="body_lblPorcentajeTablets">0%</span><br>
+      Balance neto de reputación: <span id="body_lblBalanceReputacion">0 pts</span>
+    </div>
+  </section>
+
+  <!-- Formulario de ingreso de préstamo (oculto inicialmente) -->
+  <section id="recurso" hidden>
+    <h5>📚 Registrar Préstamo de Recurso</h5>
+
+    <label for="rec_inCodigo">Código de préstamo:
+      <input type="text" id="rec_inCodigo" placeholder="Ej: P01">
+    </label>
+
+    <label for="rec_inEstudiante">Nombre del estudiante:
+      <input type="text" id="rec_inEstudiante" placeholder="Ej: Mario">
+    </label>
+
+    <label for="rec_selTipo">Tipo de Recurso:
+      <select id="rec_selTipo">
+        <option value="libro">Libro Físico</option>
+        <option value="tablet">Tablet / Lector E-Book</option>
+      </select>
+    </label>
+
+    <label for="rec_inDiasRetraso">Días de retraso:
+      <input type="number" id="rec_inDiasRetraso" placeholder="0" min="0" value="0">
+    </label>
+
+    <!-- Solo para Libro Físico -->
+    <div class="check-row" id="rec_rowEsReserva">
+      <input type="checkbox" id="rec_chkEsReserva">
+      <label for="rec_chkEsReserva" style="display:inline; margin:0;">Colección de reserva (+$0.50/día de mora)</label>
+    </div>
+
+    <br>
+    <button id="rec_btCancelar">Cancelar</button>
+    <button id="rec_btAceptar">Registrar</button>
+  </section>
+
+  <script type="module">
+    import cBiblioteca from "./dist/controllers/cBiblioteca.js";
+    import cRecurso from "./dist/controllers/cRecurso.js";
+
+    import vBibliotecaPlain from "./dist/views/vBibliotecaPlain.js";
+    import vRecursoPlain from "./dist/views/vRecursoPlain.js";
+
+    // 1. Instanciar las vistas
+    const vistaBiblioteca = new vBibliotecaPlain();
+    const vistaRecurso = new vRecursoPlain();
+
+    // 2. Inyectar vistas en los controladores
+    const controladorRecurso = new cRecurso(vistaRecurso);
+    new cBiblioteca(vistaBiblioteca, controladorRecurso);
+  </script>
+</body>
+
+</html>
